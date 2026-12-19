@@ -1,0 +1,20 @@
+== before: block0 (u-boot, must stay c9e35ab8a4a5cc406fdb94624adc846f) ==
+c9e35ab8a4a5cc406fdb94624adc846f  -
+== erase env block @0x280000 (byte-offset form) ==
+
+Erasing 128 Kibyte @ 280000 --  0 % complete 
+Erasing 128 Kibyte @ 280000 -- 100 % complete 
+erase rc=0
+== after erase: block20 (expect ff-md5 41d2e2c0c0edfccf76fa1c3e38bc1cf2) ==
+41d2e2c0c0edfccf76fa1c3e38bc1cf2  -
+== write env_B ==
+Writing data to block 20 at offset 0x280000
+nandwrite rc=0
+== read back block20 (expect env_B md5 b0d1feb291a4594d2ef3edb06386e3fb) ==
+b0d1feb291a4594d2ef3edb06386e3fb  -
+b0d1feb291a4594d2ef3edb06386e3fb  /tmp/env_chk.bin
+== neighbors: block19, block21 (each expect ff-md5 41d2e2c0c0edfccf76fa1c3e38bc1cf2) ==
+41d2e2c0c0edfccf76fa1c3e38bc1cf2  -
+41d2e2c0c0edfccf76fa1c3e38bc1cf2  -
+== block0 again ==
+c9e35ab8a4a5cc406fdb94624adc846f  -

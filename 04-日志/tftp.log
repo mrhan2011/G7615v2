@@ -1,0 +1,23 @@
+2026-12-19 14:33:32 TFTP server listening on 0.0.0.0:69 root=E:\Doubao\temp\G7615v2\05-传输\tftp state=initramfs
+2026-12-19 14:33:49 RRQ from 192.168.1.1:40080 file=test.txt mode=octet state=initramfs -> test.txt
+2026-12-19 14:33:49   size=21 opts=[] local_tid=58548
+2026-12-19 14:34:00 RRQ from 127.0.0.1:52522 file=bigtest.bin mode=octet state=initramfs -> bigtest.bin
+2026-12-19 14:34:00   size=7554696 opts=[('blksize', '1468'), ('tsize', 'SIZE')] local_tid=52523
+2026-12-19 14:34:24 TFTP server listening on 0.0.0.0:69 root=E:\Doubao\temp\G7615v2\05-传输\tftp state=initramfs
+2026-12-19 14:34:26 RRQ from 127.0.0.1:58428 file=bigtest.bin mode=octet state=initramfs -> bigtest.bin
+2026-12-19 14:34:26   size=7554696 opts=[('blksize', '1468'), ('tsize', 'SIZE')] local_tid=58429
+2026-12-19 14:34:26   transfer OK in 0.2s (46353 KB/s)
+2026-12-19 14:34:26 RRQ from 127.0.0.1:59116 file=test.txt mode=octet state=initramfs -> test.txt
+2026-12-19 14:34:26   size=21 opts=[('blksize', '512'), ('tsize', 'SIZE')] local_tid=59117
+2026-12-19 14:34:26   transfer OK in 0.0s (76 KB/s)
+2026-12-19 14:34:33 RRQ from 127.0.0.1:59685 file=zwrt.itb mode=octet state=initramfs -> zwrt.itb
+2026-12-19 14:34:33   size=19751592 opts=[('blksize', '1468'), ('tsize', 'SIZE')] local_tid=59686
+2026-12-19 14:34:34   transfer OK in 0.4s (46534 KB/s)
+2026-12-19 14:34:34   state switched -> kernel (next zwrt.itb request serves installed kernel FIT)
+2026-12-19 14:34:34 RRQ from 127.0.0.1:51648 file=zwrt.itb mode=octet state=kernel -> kernel.itb
+2026-12-19 14:34:34   size=7554696 opts=[('blksize', '1468'), ('tsize', 'SIZE')] local_tid=51649
+2026-12-19 14:34:34   transfer OK in 0.2s (45987 KB/s)
+2026-12-19 14:40:02 TFTP server listening on 0.0.0.0:69 root=E:\Doubao\temp\G7615v2\05-传输\tftp state=initramfs
+2026-12-19 14:51:52 RRQ from 192.168.1.1:1399 file=zwrt.itb mode=octet state=initramfs -> zwrt.itb
+2026-12-19 14:51:52   size=19751592 opts=[('timeout', '5'), ('blksize', '1468')] local_tid=62325
+2026-12-19 14:51:58   transfer OK in 6.8s (2847 KB/s)

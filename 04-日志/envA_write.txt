@@ -1,0 +1,22 @@
+echo "== kerase =="
+== kerase ==
+/ # /tmp/nand_p kerase /dev/mtd0 0x280000 0x20000; echo "kerase_rc=$?"
+kerase_rc=0
+/ # /tmp/nand_p kread /dev/mtd0 0x280000 0x20000 /tmp/t_after_erase.bin >/dev/nu
+ll
+/ # md5sum /tmp/t_after_erase.bin
+41d2e2c0c0edfccf76fa1c3e38bc1cf2  /tmp/t_after_erase.bin
+/ # echo "== kwrite =="
+== kwrite ==
+/ # /tmp/nand_p kwrite /dev/mtd0 0x280000 0x20000 /tmp/env_A.bin; echo "kwrite_r
+c=$?"
+length=0x20000,offset=0x280000
+kwrite:offset=0x280000, *length=0x20000
+real=20000
+kwrite after:offset=0x280000, *length=0x20000
+kwrite_rc=0
+/ # /tmp/nand_p kread /dev/mtd0 0x280000 0x20000 /tmp/env_check.bin >/dev/null
+/ # md5sum /tmp/env_check.bin /tmp/env_A.bin
+ca23f03606dafd46a623694733e2ab42  /tmp/env_check.bin
+ca23f03606dafd46a623694733e2ab42  /tmp/env_A.bin
+/ # 

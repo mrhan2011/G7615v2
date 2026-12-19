@@ -1,0 +1,77 @@
+== dmesg mt76 ==
+[   16.504509] mt7915e_hif 0000:01:00.0: enabling device (0000 -> 0002)
+[   16.504925] mt7915e 0001:01:00.0: enabling device (0000 -> 0002)
+[   16.575328] mt7915e 0001:01:00.0: mt7915e ZTE WOE 0-CPU offload armed (bar0=0x0000000030200000, hif2=1, band0=1[1024..3071], band1=1[4096..8191], reorder=1)
+[   16.750246] mt7915e 0001:01:00.0: HW/SW Version: 0x8a108a10, Build Time: 20240823172725a
+[   16.997728] mt7915e 0001:01:00.0: WM Firmware Version: ____000000, Build Time: 20240823172741
+[   17.118669] mt7915e 0001:01:00.0: WA Firmware Version: DEV_000000, Build Time: 20240823172837
+[   17.275012] mt7915e 0001:01:00.0: eeprom load fail, use default bin
+[   17.275145] mt7915e 0001:01:00.0: Direct firmware load for mediatek/mt7916_eeprom.bin failed with error -2
+[   17.275155] mt7915e 0001:01:00.0: Falling back to sysfs fallback for: mediatek/mt7916_eeprom.bin
+[   18.253283] zte-wlan-caldata: extracted mt76 4K EEPROM from JFFS2 caldata in /dev/mtd3(wlan) (id=0x7916) -> /tmp/zte-wlan/mt7916_eeprom.bin
+[   18.296944] mt7915e 0001:01:00.0: registering led 'mt76-phy0'
+[   18.372142] mt7915e 0001:01:00.0: registering led 'mt76-phy1'
+[   31.580535] mt7915e 0001:01:00.0 phy0-ap0: entered allmulticast mode
+[   31.580852] mt7915e 0001:01:00.0 phy0-ap0: entered promiscuous mode
+[   32.440102] mt7915e 0001:01:00.0 phy1-ap0: entered allmulticast mode
+[   32.440356] mt7915e 0001:01:00.0 phy1-ap0: entered promiscuous mode
+== wifi info ==
+Interface phy0-ap0
+	ifindex 16
+	wdev 0x1
+	addr 3e:6f:9b:xx:xx:d1
+	ssid ZWRT-2G
+	type AP
+	wiphy 0
+	channel 1 (2412 MHz), width: 20 MHz, center1: 2412 MHz
+Interface phy1-ap0
+	ifindex 17
+	wdev 0x100000001
+	addr 3e:6f:9b:xx:xx:e1
+	ssid ZWRT-5G
+	type AP
+	wiphy 1
+	channel 36 (5180 MHz), width: 160 MHz, center1: 5250 MHz
+== wireless config ==
+
+config wifi-device 'radio0'
+	option type 'mac80211'
+	option path 'soc/15202000.pcie/pci0001:00/0001:00:00.0/0001:01:00.0'
+	option band '2g'
+	option channel '1'
+	option htmode 'HE40'
+	option country 'CN'
+	option macaddr_base '3e:6f:9b:xx:xx:d1'
+	option disabled '0'
+	option zte_defaults_seeded '1'
+
+config wifi-iface 'default_radio0'
+	option device 'radio0'
+	option network 'lan'
+	option mode 'ap'
+	option ssid 'ZWRT-2G'
+	option encryption 'none'
+	option disabled '0'
+
+config wifi-device 'radio1'
+	option type 'mac80211'
+	option path 'soc/15202000.pcie/pci0001:00/0001:00:00.0/0001:01:00.0+1'
+	option band '5g'
+	option channel '36'
+	option htmode 'HE160'
+	option country 'CN'
+	option macaddr_base '3e:6f:9b:xx:xx:e1'
+	option disabled '0'
+	option zte_defaults_seeded '1'
+
+config wifi-iface 'default_radio1'
+	option device 'radio1'
+	option network 'lan'
+	option mode 'ap'
+	option ssid 'ZWRT-5G'
+	option encryption 'none'
+	option disabled '0'
+
+== wlan mtd ==
+00000000  ff ff ff ff ff ff ff ff  ff ff ff ff ff ff ff ff  |................|
+00000010

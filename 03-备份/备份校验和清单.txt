@@ -1,0 +1,29 @@
+G7615V2-XE 电信版 原厂分区备份校验和（实测机，2026-12-19）
+====================================================================
+说明：本清单由 analyze_backup.py 对当时备份生成。大文件（整片 256 MiB 与 mtd1~mtd13）
+未随工具包分发，仅列出大小与 SHA256 供你自己备份后对账，或供重新下载/核对时使用。
+
+== 文件大小与 SHA256 ==
+mtd0_whole_flash.bin                268435456 51c6c3ef384980e65fc25e3b5cbbd408d3739cc4befb81865e3d417fd8a78a4e
+mtd1_u-boot.bin                       3145728 02e4d390cc3164c56d61b07417444a78957f08da3470ba09d4870b661d6328e7
+mtd2_others.bin                       2097152 e3c0ac9b7ff85d9043146eacb1101445beb61146800a9dcfd903211c54524c5c
+mtd3_parameter_tags.bin               2097152 6f6b49d76de1baa9cbbfadc63a25904e45cbd2c7226a0e79babd91c1db3933aa
+mtd4_wlan.bin                         2097152 f9f31d94f9254d360589862530e02c84544ac03baa59e6e015bf119eb3d4f728
+mtd5_usercfg.bin                      8388608 010655bbd402ee4fc251dc4c972f1cc8cd4701ee59870e0988147e286894ebdf
+mtd6_framework.bin                   16777216 167df7b47ff7bfbfa15cee7c0403caff888339d07f8733f25782213d6129992f
+mtd7_framework1.bin                  16777216 85e3c1e90a72a8a36a2a8ee33eb42c7f62eac8434a25549ffe8689abca21737d
+mtd8_dbus.bin                         6291456 f817b65f2f685b2d5a7d13cc9fbf2c83667cad7144a39de03500994313061587
+mtd9_kernel1.bin                     50331648 a6c07101b4a5a37a8e5534b7ac36f02ab044cd2f7e09747d33cbb0d9fcee6298
+mtd10_kernel2.bin                    50331648 67004c498cdcce2cfd4410c09e6ab3c0601b23665cd8134bda2c12bfe5268e69
+mtd11_plugin_data.bin               109051904 215a6742b18aa1255264bed7fe88b02a6530cb5e294d1bb194239d9d3543fcf6
+mtd12_rootfs1.bin                    44433408 0f73d6e3dc5f1701343c8222c0fddf798f871dac1ebce926e88a0c8caee00bb6
+mtd13_rootfs2.bin                    41943040 06f4854bc1d7d31980f594a6c1f235e6ef68cb9759e2926b35258b63e931015b
+
+== 其他小文件 ==
+env_cur_from_device.bin                131072 md5 8e9e2c3598a8577097ffd41d5f1e2cd9（随包附带）
+
+注意：
+1) mtd0_whole_flash.bin 是原厂整片 256 MiB（含 u-boot、env、校准、系统全部内容），是回退原厂的唯一底牌；
+2) 不同机器的 usercfg / parameter tags / wlan 等分区内容会不同（含各自校准/LoID 等），SHA256 不必与上表一致；
+   上表只用于核对「同一台机器的备份传输是否完整」；
+3) 绝对不要把整片备份上传到公开仓库/网盘分享——里面含你设备的 SN、MAC、LOID、宽带账号、Wi-Fi 密码与校准数据。

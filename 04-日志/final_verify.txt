@@ -1,0 +1,82 @@
+== net ==
+15: br-lan: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc noqueue state UP group default qlen 1000
+    inet 192.168.1.1/24 brd 192.168.1.255 scope global br-lan
+       valid_lft forever preferred_lft forever
+br-lan up 3e:6f:9b:xx:xx:c9
+erspan0 down 00:00:00:00:00:00
+eth0 up 0a:9d:54:d1:3d:7f
+gre0 down 00:00:00:00
+gretap0 down 00:00:00:00:00:00
+ip6gre0 down 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00
+ip6tnl0 down 00:00:00:00:00:00:00:00:00:00:00:00:00:00:00:00
+lan1 down 3c:6f:9b:xx:xx:c2
+lan2 down 3c:6f:9b:xx:xx:c3
+lan3 up 3c:6f:9b:xx:xx:c4
+lan4 down 3c:6f:9b:xx:xx:c5
+lo unknown 00:00:00:00:00:00
+phy0-ap0 up 3e:6f:9b:xx:xx:d1
+phy1-ap0 up 3e:6f:9b:xx:xx:e1
+pon down 3c:6f:9b:xx:xx:c1
+sit0 down 00:00:00:00
+tunl0 down 00:00:00:00
+== wifi ==
+phy0
+phy1
+phy0-ap0 up=up ssid=
+phy1-ap0 up=up ssid=
+	Interface phy1-ap0
+		ssid ZWRT-5G
+		type AP
+		channel 36 (5180 MHz), width: 160 MHz, center1: 5250 MHz
+	Interface phy0-ap0
+		ssid ZWRT-2G
+		type AP
+		channel 1 (2412 MHz), width: 20 MHz, center1: 2412 MHz
+== luci http ==
+http80=200 redirect=
+== board ==
+{
+	"kernel": "7.3.9",
+	"hostname": "ZWRT",
+	"system": "ARMv8 Processor rev 4",
+	"model": "ZTE ZXHN G7615V2",
+	"board_name": "zte,g7615v2",
+	"rootfs_type": "squashfs",
+	"release": {
+		"distribution": "ZWRT",
+		"version": "25.12-SNAPSHOT",
+		"firmware_url": "https://downloads.immortalwrt.org/",
+		"revision": "r0-15f21c4",
+		"target": "zte/zx279133",
+		"description": "ZWRT 25.12-SNAPSHOT r0-15f21c4",
+		"builddate": "1797390475"
+	}
+}
+== mem ==
+              total        used        free      shared  buff/cache   available
+Mem:         382780       96200      236628         292       49952      237672
+== dmesg warn/err ==
+[    2.201824] ubi0: good PEBs: 1726, bad PEBs: 2, corrupted PEBs: 0
+[    2.224310] ubi0: available PEBs: 0, total reserved PEBs: 1726, PEBs reserved for bad PEB handling: 38
+[   17.275012] mt7915e 0001:01:00.0: eeprom load fail, use default bin
+[   17.275145] mt7915e 0001:01:00.0: Direct firmware load for mediatek/mt7916_eeprom.bin failed with error -2
+== dmesg ubi/nand lines ==
+[    0.000000] GICv3: 224 SPIs implemented
+[    0.000000] GICv3: 0 Extended SPIs implemented
+[    0.427577] jffs2: version 2.2. (NAND) © 2001-2006 Red Hat, Inc.
+[    0.527530] spi-nand spi0.0: SkyHigh SPI NAND was found.
+[    0.531438] spi-nand spi0.0: 256 MiB, block size: 128 KiB, page size: 2048, OOB size: 128
+[    0.539737] 9 fixed-partitions partitions found on MTD device spi0.0
+[    0.546153] Creating 9 MTD partitions on "spi0.0":
+[    0.615181] 0x000002700000-0x00000ff00000 : "ubi"
+[    0.777313] ubi0: attaching mtd7
+[    2.163637] ubi0: scanning is finished
+[    2.177229] ubi0: attached mtd7 (name "ubi", size 216 MiB)
+[    2.181273] ubi0: PEB size: 131072 bytes (128 KiB), LEB size: 126976 bytes
+[    2.188103] ubi0: min./max. I/O unit sizes: 2048/2048, sub-page size 2048
+[    2.194880] ubi0: VID header offset: 2048 (aligned 2048), data offset: 4096
+[    2.201824] ubi0: good PEBs: 1726, bad PEBs: 2, corrupted PEBs: 0
+[    2.207893] ubi0: user volume: 3, internal volumes: 1, max. volumes count: 128
+== writable test ==
+ok
+ROOTFS_RW_OK

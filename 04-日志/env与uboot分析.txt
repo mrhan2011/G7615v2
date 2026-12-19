@@ -1,0 +1,68 @@
+== exact partition offsets (verify with 16KiB sample from middle of each file) ==
+mtd4_wlan.bin                  mid-match=0x000e6840 head-match=0x000e6840 size=0x00200000
+mtd8_dbus.bin                  mid-match=0x000e6840 head-match=0x000e6840 size=0x00600000
+mtd1_u-boot.bin                mid-match=0x00140000 head-match=0x00000000 size=0x00300000
+mtd2_others.bin                mid-match=0x000e6840 head-match=0x00300000 size=0x00200000
+mtd5_usercfg.bin               mid-match=0x000e6840 head-match=0x000e6840 size=0x00800000
+mtd9_kernel1.bin               mid-match=0x02f00000 head-match=0x01700000 size=0x03000000
+mtd10_kernel2.bin              mid-match=0x05f00000 head-match=0x01700000 size=0x03000000
+mtd12_rootfs1.bin              mid-match=0x031d0000 head-match=0x01ca0000 size=0x02a60000
+mtd13_rootfs2.bin              mid-match=0x05b00000 head-match=0x01700000 size=0x02800000
+mtd6_framework.bin             mid-match=0x000e6840 head-match=0x07700000 size=0x01000000
+mtd7_framework1.bin            mid-match=0x000e6840 head-match=0x08700000 size=0x01000000
+mtd11_plugin_data.bin          mid-match=0x0ac40000 head-match=0x09700000 size=0x06800000
+mtd3_parameter_tags.bin        mid-match=0x000e6840 head-match=0x000e6840 size=0x00200000
+
+== env block @0x280000 ==
+stored crc=0xe4e1f713 calc crc(data[4:])=0xe4e1f713 match=True
+    baudrate=115200
+    bootargs=console=ttyAMA0,115200n8  patch=9ff70000 earlyprintk=pl011,0x10d0d000 swiotlb=128 vid=77 pcie_pme=nomsi root=/dev/mtdblock12 ro rootfstype=jffs2 mem=512M; 
+    bootcmd=zxboot
+    bootdelay=1
+    ethact=eth0
+    ethaddr=00:29:47:00:00:32
+    fdt_high=84000000
+    fdtcontroladdr=9ee5e810
+    ipaddr=192.168.1.1
+    mtdids=nand0=spi-nand0
+    mtdparts=mtdparts=spi-nand0:256m@0x0(whole flash),3m@0x0(u-boot),2m@0x300000(others),2m@0x500000(parameter tags),2m@0x700000(wlan),8m@0x900000(usercfg),16m@0x7700000(framework),16m@0x8700000(framework1),6m@0x1100000(dbus),48m@0x1700000(kernel1),48m@0x4700000(kernel2),104m@0x9700000(plugin_data),36m@0x1700000(rootfs1),40m@0x4700000(rootfs2),
+    serverip=192.168.1.100
+    stderr=serial
+    stdin=serial
+    stdout=serial
+    versioninfo=U-Boot V3.0.0P1N7 20231228235414 0x1700000 0x00 0x83 0x83 0x5a0000
+
+== keywords in u-boot partition (mtd1) ==
+   b'ZXBW': 0
+   b'ootWeb': 0
+   b'bootweb': 0
+   b'tftpboot': 0
+   b'bootm': 0
+   b'zxboot': 1
+   b'saveenv': 0
+   b'mtdparts': 2
+   b'httpd': 0
+   b'uhttpd': 0
+   b'Upgrade': 0
+   b'upgrade': 0
+   b'U-Boot V': 1
+   b'V3.0.0P1N7': 2
+   b'secure': 0
+   b'rsa': 0
+   b'RSA': 0
+   b'secboot': 0
+   b'verify': 0
+
+== printable strings around 'zxboot' in u-boot ==
+   @0x2800c1: b'lyprintk=pl011,0x10d0d000 swiotlb=128 vid=77 pcie_pme=nomsi root=/dev/mtdblock12 ro rootfstype=jffs2 mem=512M; \x00bootcmd=zxboot\x00bootdelay=1\x00ethact=eth0\x00ethaddr=00:29:47:00:00:32\x00fdt_high=84000000\x00fdtcontroladdr=9ee5e810\x00ipaddr=192.168.1.1\x00mtdids=nand0=spi-nand0\x00mtdparts=mtdparts=s'
+
+== version-ish strings in u-boot ==
+    V3.0.0P1N7
+    2023-12-28 23:54:14
+    2023-12-28 23:54:14
+    2023-12-28 23:54:14
+    bootargs=console=ttyAMA0,115200n8  patch=9ff70000 earlyprintk=pl011,0x10d0d000 swiotlb=128 vid=77 pcie_pme=nomsi root=/dev/mtdblock12 ro rootfstype=jffs2 mem=512M; 
+    bootcmd=zxboot
+    bootdelay=1
+    mtdparts=mtdparts=spi-nand0:256m@0x0(whole flash),3m@0x0(u-boot),2m@0x300000(others),2m@0x500000(parameter tags),2m@0x700000(wlan),8m@0x900000(usercfg),16m@0x7700000(framework),16m
+    versioninfo=U-Boot V3.0.0P1N7 20231228235414 0x1700000 0x00 0x83 0x83 0x5a0000

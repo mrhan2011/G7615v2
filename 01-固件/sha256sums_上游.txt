@@ -1,0 +1,2 @@
+c774862d4ba56742e8c713cefa81d55f16118cfcf6714499bfc36348fe22d991  zwrt-zte-zx279133-zte_g7615v2-mt76-initramfs.itb
+b00176e05aa38c40da518f710a43edf3ffd0066152ddcab194402206e7c0fbae  zwrt-zte-zx279133-zte_g7615v2-mt76-squashfs-sysupgrade.bin

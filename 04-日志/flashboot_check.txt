@@ -1,0 +1,46 @@
+== uname/uptime ==
+Linux ZWRT 7.3.9 #0 SMP PREEMPT Wed Dec 16 03:07:55 2026 aarch64 GNU/Linux
+ 11:09:01 up 1 min,  load average: 0.57, 0.25, 0.09
+== cmdline ==
+earlycon console=ttyAMA0,115200n8 rootfstype=squashfs ro rootwait
+
+== mounts ==
+/dev/root on /rom type squashfs (ro,relatime,errors=continue)
+devtmpfs on /rom/dev type devtmpfs (rw,relatime,size=174396k,nr_inodes=43599,mode=755)
+/dev/ubi0_2 on /overlay type ubifs (rw,noatime,assert=read-only,ubi=0,vol=2)
+overlayfs:/overlay on / type overlay (rw,noatime,lowerdir=/,upperdir=/overlay/upper,workdir=/overlay/work,uuid=on,xino=off)
+== ubi ==
+dev:    size   erasesize  name
+mtd0: 00300000 00020000 "u-boot"
+mtd1: 00200000 00020000 "others"
+mtd2: 00200000 00020000 "parameter tags"
+mtd3: 00200000 00020000 "wlan"
+mtd4: 00800000 00020000 "usercfg"
+mtd5: 00600000 00020000 "preplugin"
+mtd6: 01000000 00020000 "kernel"
+mtd7: 0d800000 00020000 "ubi"
+mtd8: 00100000 00020000 "bbt_reserved"
+ubi0
+ubi0_0
+ubi0_1
+ubi0_2
+version
+plugin_ubifs
+rootfs
+rootfs_data
+== release ==
+DISTRIB_ID='ZWRT'
+DISTRIB_RELEASE='25.12-SNAPSHOT'
+DISTRIB_REVISION='r0-15f21c4'
+DISTRIB_TARGET='zte/zx279133'
+DISTRIB_ARCH='aarch64_cortex-a53'
+DISTRIB_DESCRIPTION='ZWRT 25.12-SNAPSHOT r0-15f21c4'
+DISTRIB_TAINTS='no-all'
+== rootfs space ==
+Filesystem                Size      Used Available Use% Mounted on
+overlayfs:/overlay       86.6M     76.0K     82.0M   0% /
+/dev/ubi0_2              86.6M     76.0K     82.0M   0% /overlay
+/dev/root                12.8M     12.8M         0 100% /rom
+== whoami/board ==
+ZTE ZXHN G7615V2
+
